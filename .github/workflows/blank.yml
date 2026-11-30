@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/python-setup@v5
+      - uses: actions/setup-python@v5
         with: 
-          python-version: "3.12-slim"
+          python-version: "3.12"
       - run: pip install mypy
       - run: mypy ./app --ignore-missing-imports
   
