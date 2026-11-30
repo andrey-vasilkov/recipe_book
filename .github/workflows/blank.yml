@@ -24,7 +24,25 @@ jobs:
         with: 
           python-version: "3.12"
       - run: pip install isort==9.0.2
-      - run: isort --check-only .
+      - run: isort --check-only --profile black .
+  black:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install black==26.10.1
+      - run: black --check --diff .
+  ruff:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6
+      - run: ruff check
   pytest:
     runs-on: ubuntu-slim
     defaults:
