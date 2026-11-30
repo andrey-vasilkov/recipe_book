@@ -1,13 +1,12 @@
 from typing import Any
 
+import schemas
+from db_config import ingredients_list
 from fastapi import HTTPException
+from models import Ingredient, Recipe, Structure
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
-
-import schemas
-from db_config import ingredients_list
-from models import Ingredient, Recipe, Structure
 
 
 async def fill_ingredients_table(session:AsyncSession,
