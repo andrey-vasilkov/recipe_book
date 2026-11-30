@@ -1,12 +1,12 @@
-from sqlalchemy import select, func
-from sqlalchemy.orm import selectinload
-from fastapi import HTTPException
-import pytest
 import models
+import pytest
 import scripts
-from schemas import RecipeIn
-from test_constants import test_recipes, test_structures
 from db_config import ingredients_list
+from fastapi import HTTPException
+from schemas import RecipeIn
+from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
+from test_constants import test_recipes, test_structures
 
 
 async def test_fill_ingredients_table_all_ingredients_added(session_empty):

@@ -1,8 +1,6 @@
+from sqlalchemy import ForeignKey, Integer, Text
 from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
-from sqlalchemy import Integer, Text, ForeignKey
-
-
 
 
 class Base(DeclarativeBase):

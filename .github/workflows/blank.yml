@@ -17,7 +17,7 @@ jobs:
           cache: "pip"
       - run: pip install mypy
       - run: mypy . --ignore-missing-imports
-   isort:
+  isort:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v6
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install isort
-      - run: isort  --check-only
+      - run: isort  --check-only .
   
   
 
