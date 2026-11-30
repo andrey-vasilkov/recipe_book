@@ -5,15 +5,10 @@ from db_config import async_session, engine, get_to_db
 from fastapi import FastAPI, Path
 from logger_config import set_log
 from models import Base
-from scripts import (
-    create_recipe,
-    fill_ingredients_table,
-    get_detail_recipe,
-    get_ingredients,
-    get_recipes,
-    get_structures,
-)
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+from scripts import (create_recipe, fill_ingredients_table, get_detail_recipe,
+                     get_ingredients, get_recipes, get_structures)
+from sqlalchemy.ext.asyncio import (AsyncEngine, AsyncSession,
+                                    async_sessionmaker)
 
 
 def create_lifespan(eng: AsyncEngine, a_session: async_sessionmaker[AsyncSession]):
