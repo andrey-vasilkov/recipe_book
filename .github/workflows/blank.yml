@@ -1,0 +1,23 @@
+name: testing_pipeline
+on: 
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  mypy:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: acions/python-setup@v5
+        with: 
+          python-version: "3.12-slim"
+      - run: pip install mypy
+      - run: mypy . --ignore-missing-imports
+  
+
+
+      
+
