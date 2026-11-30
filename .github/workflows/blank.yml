@@ -15,7 +15,7 @@ jobs:
         with: 
           python-version: "3.12"
       - run: pip install mypy
-      - run: mypy ./app --ignore-missing-imports
+      - run: mypy . --ignore-missing-imports
   
 
 
