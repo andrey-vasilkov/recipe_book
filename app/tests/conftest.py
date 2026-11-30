@@ -7,8 +7,7 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from models import Base, Ingredient, Recipe, Structure
 from routes import app
-from sqlalchemy.ext.asyncio import (AsyncSession, async_sessionmaker,
-                                    create_async_engine)
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from test_constants import test_recipes, test_structures
 
 BASE_URL = "http://test"

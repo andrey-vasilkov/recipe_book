@@ -24,7 +24,7 @@ jobs:
         with: 
           python-version: "3.12"
       - run: pip install isort==9.0.2
-      - run: isort --check-only .
+      - run: isort --check-only --profile black .
   ruff:
     runs-on: ubuntu-slim
     steps:
