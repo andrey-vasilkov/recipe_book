@@ -1,5 +1,7 @@
+from typing import Any
+
 from sqlalchemy import ForeignKey, Integer, Text
-from sqlalchemy.ext.associationproxy import association_proxy
+from sqlalchemy.ext.associationproxy import AssociationProxy, association_proxy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -27,7 +29,7 @@ class Recipe(Base):
                                                          back_populates="recipe",
                                                          cascade="all, delete-orphan",
                                                          lazy="selectin")
-    ingredients: Mapped[list["Ingredient"]] = association_proxy("structures", "ingredient")
+    ingredients: AssociationProxy[Any] = association_proxy("structures", "ingredient")
 
 class Ingredient(Base):
     __tablename__ = "ingredients"
@@ -41,7 +43,7 @@ class Ingredient(Base):
                                                          back_populates="ingredient",
                                                          cascade="save-update",
                                                          lazy="selectin")
-    recipes: Mapped[list["Recipe"]] = association_proxy("structures", "recipe")
+    recipes: AssociationProxy[Any] = association_proxy("structures", "recipe")
 
 class Structure(Base):
     __tablename__ = "structures"

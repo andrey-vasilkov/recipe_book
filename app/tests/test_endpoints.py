@@ -1,6 +1,7 @@
-from db_config import ingredients_list
 from fastapi.routing import APIRoute
 from test_constants import test_recipes, test_structures
+
+from db_config import ingredients_list
 
 
 async def test_response_model_exists(app1):
