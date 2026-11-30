@@ -1,6 +1,7 @@
 import logging
 import sys
 
+
 def set_log() -> logging.Logger:
     logger = logging.getLogger("main_log")
     logger.setLevel(logging.INFO)
