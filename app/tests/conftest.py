@@ -2,14 +2,15 @@ from contextlib import asynccontextmanager
 
 import pytest_asyncio
 from asgi_lifespan import LifespanManager
-from db_config import ingredients_list
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from models import Base, Ingredient, Recipe, Structure
-from routes import app, create_lifespan
 from sqlalchemy.ext.asyncio import (AsyncEngine, AsyncSession,
                                     async_sessionmaker, create_async_engine)
 from test_constants import test_recipes, test_structures
+
+from db_config import ingredients_list
+from models import Base, Ingredient, Recipe, Structure
+from routes import app, create_lifespan
 
 BASE_URL = "http://test"
 TEST_DB_EMPTY = "sqlite+aiosqlite:///test.db"
