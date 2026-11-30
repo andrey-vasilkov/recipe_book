@@ -2,7 +2,10 @@ from typing import Any
 
 from sqlalchemy import ForeignKey, Integer, Text
 from sqlalchemy.ext.associationproxy import AssociationProxy, association_proxy
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import (DeclarativeBase,
+                            Mapped,
+                            mapped_column,
+                            relationship)
 
 
 class Base(DeclarativeBase):
