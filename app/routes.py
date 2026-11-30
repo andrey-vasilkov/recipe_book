@@ -32,7 +32,6 @@ def create_lifespan(eng: AsyncEngine, a_session: async_sessionmaker[AsyncSession
         except Exception:
             logger.exception("FastApi is closed")
 
-
     return lifespan
 
 
