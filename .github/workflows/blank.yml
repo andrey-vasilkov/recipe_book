@@ -14,10 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: 
           python-version: "3.12"
+          cache: "pip"
       - run: pip install -r app/requirements.txt
       - run: mypy .
   isort:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
@@ -26,7 +27,7 @@ jobs:
       - run: pip install isort==9.0.2
       - run: isort --check-only --profile black .
   black:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
